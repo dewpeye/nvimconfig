@@ -20,11 +20,27 @@ return{
                }
             }
          }
+         vim.lsp.config['basedpyright'] = {
+            cmd={ "basedpyright-langserver", "--stdio" },
+            filetypes = { "python" },
+            -- on_attach (use "gF" to view): ../lsp/basedpyright.lua:25
+            root_markers={ "pyrightconfig.json", "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "Pipfile", ".git" },
+            settings ={
+               basedpyright = {
+                  analysis = {
+                     autoSearchPaths = true,
+                     diagnosticMode = "openFilesOnly",
+                     useLibraryCodeForTypes = true
+                  }
+               }
+            }
+         }
          vim.diagnostic.config({
             virtual_lines = {
                current_line = true,
             },
          })
-         end
+         vim.lsp.enable({'lua_ls','basedpyright'})
+      end
    }
 }
