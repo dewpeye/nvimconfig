@@ -8,6 +8,7 @@ return{
          --capabilities
          local capabilities = vim.lsp.protocol.make_client_capabilities()
          vim.lsp.config('*',{capabilities=capabilities})
+         --:h lspconfig-all
          vim.lsp.config['lua_ls'] = {
             cmd = { 'lua-language-server' },
             filetypes = { 'lua' },
@@ -35,11 +36,8 @@ return{
                }
             }
          }
-         vim.diagnostic.config({
-            virtual_lines = {
-               current_line = true,
-            },
-         })
+         --vim.lsp.config["clangd"]
+         --enable lsp
          vim.lsp.enable({'lua_ls','basedpyright'})
       end
    }
