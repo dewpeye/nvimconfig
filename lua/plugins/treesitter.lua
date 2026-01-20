@@ -1,0 +1,14 @@
+return{
+   'nvim-treesitter/nvim-treesitter',
+   branch = 'main',
+   build = ':TSUpdate',
+   config = function()
+      require"nvim-treesitter.config".setup({
+         ensure_installed = {"lua","python","javascript","cpp"},
+         highlight= {enable = true},
+         indent = {enable= true},
+         auto_installer = true,
+         autotag= {enable = true},
+      })
+   end
+}
