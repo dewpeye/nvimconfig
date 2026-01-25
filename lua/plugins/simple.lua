@@ -10,7 +10,7 @@ return {
       'nvim-lualine/lualine.nvim',
       dependencies={'nvim-tree/nvim-web-devicons'},
       opts={
-         theme = "tokyonight"
+         theme = "catppuccin-mocha"
       },
    },
    {
@@ -19,5 +19,5 @@ return {
          require('nvim-highlight-colors').setup({})
    	end
    },
-   {"xiyaowong/transparent.nvim"}
+   {"dstein64/vim-startuptime"},
 }

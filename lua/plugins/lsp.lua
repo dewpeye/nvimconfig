@@ -36,8 +36,20 @@ return{
                }
             }
          }
-         --vim.lsp.config["clangd"]
-         --enable lsp
+         vim.lsp.config["clangd"]={
+            capabilities = {
+               offsetEncoding = {"utf-8","utf-16"},
+               textDocument = {
+                  completion = {
+                     editNearCursor = true
+                  }
+               }
+            },
+            cmd={"clangd"},
+            filetypes = {"c","cpp","objc","objcpp","cuda"},
+            root_markers={".clangd",".clang-tidy",".clang-format", "compile_commands.json", "compile_flags.txt", "configure.ac", ".git"}
+         }
+         --enable the lsps
          vim.lsp.enable({'lua_ls','basedpyright'})
       end
    }
