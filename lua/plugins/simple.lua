@@ -1,5 +1,4 @@
 return {
-
    {"folke/which-key.nvim"},
    {
       'windwp/nvim-autopairs',
@@ -17,7 +16,14 @@ return {
       'brenoprata10/nvim-highlight-colors',
       config = function()
          require('nvim-highlight-colors').setup({})
-   	end
+      end
    },
-   {"dstein64/vim-startuptime"},
+   {
+      "dstein64/vim-startuptime"
+   },
+   {
+      "vyfor/cord.nvim",
+      build=":Cord update"
+   }
+
 }

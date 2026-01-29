@@ -24,9 +24,15 @@ return{
 
          --cpp-runner
          vim.keymap.set('n','<leader>cc',function ()
+            vim.cmd('w')
             local buf = vim.api.nvim_buf_get_name(0)
-            buf_par= string.sub(buf,1,-5)
-            require('FTerm').run({'crun',buf_par})
+            local ftype = vim.filetype.match({ filename = buf })
+            if (ftype == 'cpp') then
+               local buf_par= string.sub(buf,1,-5)
+               require('FTerm').run({'crun',buf_par})
+            elseif (ftype == 'python') then
+               require('FTerm').run('python3',buf)
+            end
          end)
       end
    },--[[

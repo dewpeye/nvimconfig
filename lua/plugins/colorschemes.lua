@@ -53,5 +53,8 @@ return{
 
          require("ibl").setup { indent = { highlight = highlight } }
       end
+   },
+   {
+      "rebelot/kanagawa.nvim"
    }
 }
