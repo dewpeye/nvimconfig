@@ -5,7 +5,7 @@ return{
          local width = vim.api.nvim_win_get_width(0)
          local height = vim.api.nvim_win_get_height(0)
          require('FTerm').setup({
-            border = "rounded",
+            border = "solid",
             dimensions = {height = 0.5,width = 0.4,x=height/3,y=width/3},
          })
          vim.keymap.set('n', '<A-t>', '<CMD>lua require("FTerm").toggle()<CR>')
