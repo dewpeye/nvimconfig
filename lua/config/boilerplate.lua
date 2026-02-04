@@ -1,0 +1,7 @@
+-- vim.keymap.set('n','boil',function ()
+--    local buf= vim.api.nvim_buf_get_name(0)
+--    local ftype = vim.filetype.match({ filename = buf })
+--    if ftype=="cpp" then
+--      vim.cmd({"!cat boil.cpp>>",buf}) 
+--    end
+-- end)

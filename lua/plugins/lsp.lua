@@ -36,7 +36,7 @@ return{
                }
             }
          }
-         vim.lsp.config["clangd"]={
+         vim.lsp.config['clang']={
             capabilities = {
                offsetEncoding = {"utf-8","utf-16"},
                textDocument = {
@@ -49,8 +49,25 @@ return{
             filetypes = {"c","cpp","objc","objcpp","cuda"},
             root_markers={".clangd",".clang-tidy",".clang-format", "compile_commands.json", "compile_flags.txt", "configure.ac", ".git"}
          }
+
+         vim.lsp.config['dartls']={
+            cmd = { "dart", "language-server", "--protocol=lsp" },
+            filetypes = { "dart" },
+            root_dir = function(bufnr, on_dir)
+               local fname = vim.api.nvim_buf_get_name(bufnr)
+               on_dir(require'lspconfig.util'.root_pattern("pubspec.yaml")(fname))
+            end,
+            settings = {
+               dart = {
+                  analysisExcludedFolders = {
+                     vim.fn.expand("$HOME/.pub-cache"),
+                     vim.fn.expand("$HOME/develop/flutter"),
+                  },
+               },
+            },
+         }
          --enable the lsps
-         vim.lsp.enable({'lua_ls','basedpyright'})
+         vim.lsp.enable({'lua_ls','basedpyright','clangd'})
       end
    }
 }

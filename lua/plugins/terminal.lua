@@ -31,7 +31,7 @@ return{
                local buf_par= string.sub(buf,1,-5)
                require('FTerm').run({'crun',buf_par})
             elseif (ftype == 'python') then
-               require('FTerm').run('python3',buf)
+               require('FTerm').run({'python3',buf})
             end
          end)
       end
