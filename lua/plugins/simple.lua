@@ -3,7 +3,13 @@ return {
    {
       'windwp/nvim-autopairs',
       event= 'InsertEnter',
-      config=true
+      config= function()
+         require("nvim-autopairs").setup({
+            check_ts = true,
+            enable_check_bracket_line = true,
+            map_cr=true,
+         })
+      end,
    },
    {
       'nvim-lualine/lualine.nvim',

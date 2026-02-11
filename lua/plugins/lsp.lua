@@ -67,7 +67,7 @@ return{
             },
          }
          --enable the lsps
-         vim.lsp.enable({'lua_ls','basedpyright','clangd'})
+         vim.lsp.enable({'lua_ls','basedpyright','clangd','dartls'})
       end
    }
 }

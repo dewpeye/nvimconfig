@@ -5,7 +5,13 @@ return{
    config = function()
       require"nvim-treesitter.config".setup({
          install_dir = vim.fn.stdpath('data') .. '/site', 
-         ensure_installed = {"lua","python","javascript","cpp"},
+         ensure_installed = {
+            "lua",
+            "python",
+            "javascript",
+            "cpp",
+            "dart",
+         },
          highlight= {enable = true},
          indent = {enable= true},
          auto_installer = true,

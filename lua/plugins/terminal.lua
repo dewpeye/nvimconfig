@@ -6,7 +6,7 @@ return{
          local height = vim.api.nvim_win_get_height(0)
          require('FTerm').setup({
             border = "solid",
-            dimensions = {height = 0.5,width = 0.4,x=height/3,y=width/3},
+            dimensions = {height = 0.4,width = 1,x=width/3,y=height/3},
          })
          vim.keymap.set('n', '<A-t>', '<CMD>lua require("FTerm").toggle()<CR>')
          vim.keymap.set('t', '<A-t>', '<C-\\><C-n><CMD>lua require("FTerm").toggle()<CR>')
@@ -25,13 +25,16 @@ return{
          --cpp-runner
          vim.keymap.set('n','<leader>cc',function ()
             vim.cmd('w')
+            local fterm=require('FTerm')
             local buf = vim.api.nvim_buf_get_name(0)
             local ftype = vim.filetype.match({ filename = buf })
             if (ftype == 'cpp') then
                local buf_par= string.sub(buf,1,-5)
-               require('FTerm').run({'crun',buf_par})
+               fterm.run({'crun',buf_par})
             elseif (ftype == 'python') then
-               require('FTerm').run({'python3',buf})
+               fterm.run({'python3',buf})
+            elseif (ftype == 'dart') then
+               fterm.run({'dart','run',buf}) 
             end
          end)
       end
